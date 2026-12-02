@@ -32,14 +32,20 @@
         "psr/log": "^3.0"
     },
     "scripts": {
-      "strauss": [
-        "/usr/local/bin/strauss"
+      "download-strauss": [
+        "sh -c 'mkdir -p bin && test -f ./bin/strauss.phar || curl -fsSL -o bin/strauss.phar https://github.com/BrianHenryIE/strauss/releases/download/0.27.0/strauss.phar'"
+      ],
+      "prefix-namespaces": [
+        "@download-strauss",
+        "@php bin/strauss.phar",
+        "@composer dump-autoload",
+        "@php bin/strauss.phar include-autoloader"
       ],
       "post-install-cmd": [
-        "@strauss"
+        "@prefix-namespaces"
       ],
       "post-update-cmd": [
-        "@strauss"
+        "@prefix-namespaces"
       ]
     },
     "extra": {

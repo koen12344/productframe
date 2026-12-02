@@ -35,11 +35,11 @@ jobs:
         with:
           php-version: '8.1'
 
-      - name: Set up Strauss
-        run: |
-          curl -o strauss.phar -L -C - https://github.com/BrianHenryIE/strauss/releases/download/0.13.0/strauss.phar
-          chmod +x strauss.phar
-          mv strauss.phar /usr/local/bin/strauss
+#      - name: Set up Strauss
+#        run: |
+#          curl -o strauss.phar -L -C - https://github.com/BrianHenryIE/strauss/releases/download/0.13.0/strauss.phar
+#          chmod +x strauss.phar
+#          mv strauss.phar /usr/local/bin/strauss
 
       - name: Set up WP-CLI
         run: |

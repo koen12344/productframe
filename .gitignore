@@ -11,3 +11,4 @@ node_modules/
 /vendor/
 /vendor-prefixed/
 /languages/*.json
+/bin/strauss.phar
