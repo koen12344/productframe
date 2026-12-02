@@ -8,7 +8,7 @@ class Plugin {
 
 	const DOMAIN = 'productframe';
 
-	const VERSION = '0.5.1';
+	const VERSION = '0.5.2';
 
 	const REST_NAMESPACE = 'prfr/v1';
 
@@ -133,6 +133,14 @@ class Plugin {
 		}
 
 		$wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}prfr_images,{$wpdb->prefix}prfr_products,{$wpdb->prefix}prfr_logs");
+	}
+
+	public static function allowed_feed_hosts(): array {
+		return [
+			'adtraction.com',
+			'pf.tradetracker.net',
+			'daisycon.io',
+		];
 	}
 
 	public function is_loaded(): bool {

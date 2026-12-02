@@ -1,11 +1,11 @@
 === ProductFrame – Curated products from affiliate feeds ===
 Contributors: koen12344
 Donate link: https://koenreus.com
-Tags: tradetracker, adtraction, affiliate, feed, products
+Tags: affiliate, feed, products, tradetracker, adtraction
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.5.1
+Stable tag: 0.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,10 +13,10 @@ A beautiful way to display products from affiliate network product feeds on your
 
 == Description ==
 
-With the **ProductFrame** plugin for WordPress you can create beautiful in-content sections showing relevant
-products from product feeds of various affiliate networks.
+With the **ProductFrame** plugin for WordPress you can create beautiful in-content sections showing relevant products from product feeds of various affiliate networks.
 
-Networks currently supported:
+Product feeds from the following affiliate networks are currently supported:
+
 * AdTraction
 * TradeTracker
 * Daisycon
@@ -27,15 +27,17 @@ Networks currently supported:
 * **Cloaked links**: Affiliate links are redirected through your own website URL
 * **Fast & efficient**: Product data is stored locally, product images are sideloaded and optimized
 * **Flexible shortcode**: Show random products, specific products, search by (partial) product name
+* **Lightweight & purpose-built**: A single-purpose plugin designed for displaying affiliate products (no WooCommerce bloat)
+* **Localized & translation-ready**: Fully translatable, feed data is automatically formatted based on site settings
 
 See the plugin in action [here](https://projectplatenspelers.nl/).
 
-[![Twitter URL](https://img.shields.io/twitter/url/https/twitter.com/KoenReus.svg?style=social&label=Follow%20%40KoenReus)](https://twitter.com/KoenReus)
+== Frequently Asked Questions ==
 
 == Installation ==
 
 1. Download [the latest version](https://github.com/koen12344/productframe/releases/latest)
-1. Upload the plugin through 'Plugins' > 'Add New' > 'Upload plugin' in your WordPress Dashboard
+1. Upload the plugin through 'Plugins' > 'Add New' > 'Upload plugin' in your WordPress Dashboard, or upload manually through FTP
 1. Add one or more affiliate product feeds through 'ProductFrame' > 'Feeds'
 1. Place the [productframe] shortcode wherever you want to display your affiliate products using attributes below
 
@@ -93,9 +95,14 @@ Colors can be adjusted by overriding the default CSS variables:
 == Screenshots ==
 
 1. Plugin in action on the frontend
-2. Making a selection of specific products
+2. Display relevant affiliate products within content
+3. Make selections of products
 
 == Changelog ==
+
+= 0.5.2 =
+* Tested on WordPress 7.2
+* Security: Improved validation of feed URLs (Thanks kta1kri for reporting)
 
 = 0.5.1 =
 * Fix: MySQL error when search query returns no results

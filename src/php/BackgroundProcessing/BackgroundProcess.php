@@ -4,6 +4,7 @@ namespace Koen12344\ProductFrame\BackgroundProcessing;
 
 use Exception;
 use InvalidArgumentException;
+use Koen12344\ProductFrame\Plugin;
 use Koen12344\ProductFrame\Provider\AdTraction\ProductMapping as AdtractionProductMapping;
 use Koen12344\ProductFrame\Provider\Daisycon\ProductMapping as DaisyconProductMapping;
 use Koen12344\ProductFrame\Provider\TradeTracker\ProductMapping as TradeTrackerProductMapping;
@@ -78,10 +79,6 @@ class BackgroundProcess extends \Koen12344_APH_Vendor_WP_Background_Process {
 	 * @throws Exception
 	 */
 	public function download_xml_file($url) {
-		if (filter_var($url, FILTER_VALIDATE_URL) === false) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped  -- Exception message is escaped on output when rendered.
-			throw new InvalidArgumentException(__('Invalid feed URL', 'productframe'));
-		}
 
 		if(!function_exists('wp_tempnam')){
 			require_once(ABSPATH . 'wp-admin/includes/file.php');
@@ -91,9 +88,10 @@ class BackgroundProcess extends \Koen12344_APH_Vendor_WP_Background_Process {
 
 		$http = new WP_Http();
 		$response = $http->request($url, [
-			'stream' => true,
-			'filename' => $tmp_file,
-			'timeout' => 300,
+			'stream'                => true,
+			'filename'              => $tmp_file,
+			'timeout'               => 300,
+			'reject_unsafe_urls'    => true,
 		]);
 
 		if (is_wp_error($response)) {
@@ -273,6 +271,11 @@ class BackgroundProcess extends \Koen12344_APH_Vendor_WP_Background_Process {
 
 		$xml_url = get_post_meta($item['feed_id'], '_prfr_feed_url', true);
 
+		if (filter_var($xml_url, FILTER_VALIDATE_URL) === false) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped  -- Exception message is escaped on output when rendered.
+			throw new InvalidArgumentException(__('Invalid feed URL', 'productframe'));
+		}
+
 		$network = $this->get_affiliate_network($xml_url);
 		if(!$network){
 			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception message is escaped on output when rendered.
@@ -313,13 +316,13 @@ class BackgroundProcess extends \Koen12344_APH_Vendor_WP_Background_Process {
 
 	    $networks = [
 	        'adtraction'        => 'adtraction.com',
-	        'tradetracker'      => 'tradetracker.net',
+	        'tradetracker'      => 'pf.tradetracker.net',
 		    'daisycon'          => 'daisycon.io',
 	    ];
 
 
-	    foreach ($networks as $network => $pattern) {
-	        if (strpos($host, $pattern) !== false) {
+	    foreach ($networks as $network => $feed_host) {
+	        if ($feed_host === $host) {
 	            return $network;
 	        }
 		}
