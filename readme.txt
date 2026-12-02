@@ -5,7 +5,7 @@ Tags: affiliate, feed, products, tradetracker, adtraction
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.5.2
+Stable tag: 0.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,9 @@ Colors can be adjusted by overriding the default CSS variables:
 3. Make selections of products
 
 == Changelog ==
+
+= 0.5.3 =
+* Removed: GitHub plugin updater
 
 = 0.5.2 =
 * Tested on WordPress 7.2

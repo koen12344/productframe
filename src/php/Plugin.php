@@ -2,13 +2,12 @@
 
 namespace Koen12344\ProductFrame;
 use Koen12344\ProductFrame\DependencyInjection\Container;
-use Koen12344\APH_Vendor\Koen12344\GithubPluginUpdater\Updater;
 
 class Plugin {
 
 	const DOMAIN = 'productframe';
 
-	const VERSION = '0.5.2';
+	const VERSION = '0.5.3';
 
 	const REST_NAMESPACE = 'prfr/v1';
 
@@ -32,16 +31,6 @@ class Plugin {
 			'plugin_rest_namespace' => self::REST_NAMESPACE,
 			'plugin_dashicon'       => self::DASHICON,
 		]);
-
-		$updater = new Updater(
-			new \WP_Http(),
-			$file,
-			'koen12344',
-			'productframe',
-			self::VERSION
-		);
-		$updater->register();
-
 
 		add_image_size('prfr-logo', 100, 30 );
 		add_image_size('prfr-product-thumb', 0, 150 );

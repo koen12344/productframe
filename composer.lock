@@ -4,14 +4,14 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "882f0cbcdc9cffe5ad648f35e64d4493",
+    "content-hash": "14695d315a84d578090fff202ebb10bc",
     "packages": [
         {
             "name": "deliciousbrains/wp-background-processing",
             "version": "dev-multisite-fix",
             "source": {
                 "type": "git",
-                "url": "git@github.com:koen12344/multisite-background-processing.git",
+                "url": "https://github.com/koen12344/multisite-background-processing.git",
                 "reference": "8885a919631d4df3a45751e306b785178fe0be74"
             },
             "dist": {
@@ -49,47 +49,10 @@
                 }
             ],
             "description": "WP Background Processing can be used to fire off non-blocking asynchronous requests or as a background processing tool, allowing you to queue tasks.",
-            "time": "2025-11-03T13:34:44+00:00"
-        },
-        {
-            "name": "koen12344/github-plugin-updater",
-            "version": "v2.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/koen12344/github-plugin-updater.git",
-                "reference": "ab6776e1ff0ccc343e7dab2a7f74e62bd5bd502f"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/koen12344/github-plugin-updater/zipball/ab6776e1ff0ccc343e7dab2a7f74e62bd5bd502f",
-                "reference": "ab6776e1ff0ccc343e7dab2a7f74e62bd5bd502f",
-                "shasum": ""
-            },
-            "require": {
-                "ext-json": "*"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Koen12344\\GithubPluginUpdater\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Koen Reus",
-                    "email": "koen@koenreus.com"
-                }
-            ],
-            "description": "Modern and lightweight GitHub plugin updater library",
             "support": {
-                "issues": "https://github.com/koen12344/github-plugin-updater/issues",
-                "source": "https://github.com/koen12344/github-plugin-updater/tree/v2.0.0"
+                "source": "https://github.com/koen12344/multisite-background-processing/tree/multisite-fix"
             },
-            "time": "2025-10-30T15:33:06+00:00"
+            "time": "2025-11-03T13:34:44+00:00"
         },
         {
             "name": "psr/container",

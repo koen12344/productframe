@@ -7,7 +7,7 @@
  * Author URI:      https://koenreus.com
  * Text Domain:     productframe
  * Domain Path:     /languages
- * Version:         0.5.1
+ * Version:         0.5.3
  * License:         GPLv2 or later
  *
  * @package         ProductFrame
