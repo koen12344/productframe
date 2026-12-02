@@ -69,6 +69,8 @@ jobs:
         working-directory: ./productframe
         run: |
           mkdir vendor-prefixed
+          composer config --global --unset github-oauth.github.com
+          composer clear-cache
           composer install --no-dev --classmap-authoritative --prefer-dist
           composer dump-autoload -a --ignore-platform-reqs
 
